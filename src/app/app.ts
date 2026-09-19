@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
-import { HeaderComponent } from './common/header/header';
+import { HeaderComponent } from './common/header/header'
+
+import { Component, signal } from '@angular/core'
 
 @Component({
   imports: [HeaderComponent],
@@ -8,5 +9,5 @@ import { HeaderComponent } from './common/header/header';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('angular-project');
+  protected readonly title = signal('angular-project')
 }
