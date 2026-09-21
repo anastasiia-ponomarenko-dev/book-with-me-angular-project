@@ -8,6 +8,6 @@
 
     <p class="card-text">${{ rental?.dailyRate }} per Night &#183; Free Cancelation</p>
 
-    <a [routerLink]="['/rentals', rental?.id]" class="card-link"> More Info </a>
+    <a [routerLink]="['/rentals', rental?._id|| '']" class="card-link"> More Info </a>
   </div>
 </div>

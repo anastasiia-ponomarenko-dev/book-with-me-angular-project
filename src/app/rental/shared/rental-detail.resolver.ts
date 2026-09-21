@@ -7,7 +7,7 @@ import { ResolveFn } from '@angular/router'
 export const rentalResolver: ResolveFn<IRental | undefined> = (route) => {
   const rentalService = inject(RentalService)
 
-  const id = Number(route.paramMap.get('rentalId'))
+  const id = String(route.paramMap.get('rentalId'))
 
   return rentalService.getRental(id)
 }

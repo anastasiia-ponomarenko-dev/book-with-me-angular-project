@@ -1,4 +1,5 @@
 export interface IRental {
+  _id?: string
   id: number
   title: string
   city: string
