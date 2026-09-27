@@ -1,0 +1,9 @@
+<div class="map-container">
+  <google-map [class.d-none]="!isReady" (mapInitialized)="mapReadyHandler()" height="360px" width="100%" [center]="center" [zoom]="zoom">
+    <map-circle [center]="center" [radius]="radius" [options]="circleOptions" />
+  </google-map>
+
+  @if (mapError) {
+  <div class="map-error">Локацію не знайдено</div>
+  }
+</div>
