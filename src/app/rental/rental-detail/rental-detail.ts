@@ -1,12 +1,13 @@
 import { NgPipesModule } from 'ngx-pipes'
 
+import { Map } from '../../common/map/map'
 import { IRental } from '../shared/rental.model'
 
 import { Component, inject } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 
 @Component({
-  imports: [NgPipesModule],
+  imports: [NgPipesModule, Map],
   selector: 'app-rental-detail',
   styleUrl: './rental-detail.scss',
   templateUrl: './rental-detail.html',

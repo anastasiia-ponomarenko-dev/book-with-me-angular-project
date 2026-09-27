@@ -5,8 +5,8 @@
         <img src="{{rental?.image}}" alt="" />
       </div>
       <div class="col-md-6">
-        <!-- Will be replaced with map !!!! -->
-        <img src="{{rental?.image}}" alt="" />
+        <app-map [location]="rental?.street + ', ' + rental?.city "></app-map>
+        <h3>{{rental?.street}}, {{rental?.city | ucwords}}</h3>
       </div>
     </div>
   </div>
@@ -16,8 +16,8 @@
       <div class="col-md-8">
         <div class="rental">
           <h2 class="rental-type {{rental?.category}}">{{rental?.shared ? 'Shared' : 'Occupate'}} {{rental?.category}}</h2>
-          <h1 class="rental-title">{{rental.title}}</h1>
-          <h2 class="rental-city">{{rental.city |ucwords }}</h2>
+          <h1 class="rental-title">{{rental?.title}}</h1>
+          <h2 class="rental-city">{{rental?.city |ucwords }}</h2>
           <div class="rental-room-info">
             <span><i class="fa-solid fa-house"></i>{{rental?.bedrooms}} bedrooms</span>
             <span><i class="fa fa-user"></i> {{rental?.bedrooms + 4}} guests</span>

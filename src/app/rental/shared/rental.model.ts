@@ -4,6 +4,7 @@ export interface IRental {
   title: string
   city: string
   street: string
+  country: string
   category: string
   image: string
   bedrooms: number
