@@ -23,8 +23,8 @@ export class Map {
     lng: -122.4194,
   }
 
-  zoom = 12
-  radius = 5000
+  zoom = 15
+  radius = 500
   circleOptions: google.maps.CircleOptions = {
     fillOpacity: 0.2,
     strokeWeight: 2,
