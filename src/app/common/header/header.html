@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
   <div class="container-fluid">
-    <a class="navbar-brand" href="#"> BookWithMe </a>
+    <a class="navbar-brand" routerLink="/rentals"> BookWithMe </a>
 
     <form class="d-flex">
       <input class="form-control me-2 bwm-search btn-bwm-search" type="search" placeholder="Search" aria-label="Search" />
@@ -22,13 +22,21 @@
 
     <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
       <ul class="navbar-nav align-items-end">
+        @if(!auth.isAuthenticated()){
         <li class="nav-item">
-          <a class="nav-link active" href="#"> Login </a>
+          <a class="nav-link active" routerLink="/auth"> Login </a>
         </li>
-
         <li class="nav-item">
-          <a class="nav-link" href="#"> Register </a>
+          <a class="nav-link" routerLink="/register"> Register </a>
         </li>
+        }@else{
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/user-info"> Hello, {{auth.getUsername()}} !</a>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" (click)="logout()">Logout</button>
+        </li>
+        }
       </ul>
     </div>
   </div>
