@@ -103,3 +103,52 @@ p {
     border-radius: 15%;
   }
 }
+.booked-date .mat-calendar-body-cell-content {
+  text-decoration: line-through;
+  background-color: #d6d6d6;
+  border-radius: 50%;
+}
+
+.my-booked-date .mat-calendar-body-cell-content {
+  text-decoration: line-through;
+  background-color: #b56868;
+  border-radius: 50%;
+}
+
+.mat-mdc-snack-bar-container.booking-succes-snackbar{
+--mdc-snackbar-container-color: #25ca23 ;
+--mdc-snackbar-supporting-text-color: #fff;
+--mat-snack-bar-button-color: #fff;
+}
+.mat-mdc-snack-bar-container.booking-succes-snackbar .mat-mdc-snackbar-surface {
+  background-color: #25ca23 !important;
+  color: #fff !important;
+}
+.mat-mdc-snack-bar-container.booking-succes-snackbar .mdc-snackbar__label {
+  color: #fff !important;
+}
+
+.mat-mdc-snack-bar-container.booking-succes-snackbar .mat-mdc-button {
+  color: #fff !important;
+}
+.mat-mdc-snack-bar-container.booking-error-snackbar {
+  --mat-snack-bar-container-color: #dc3545;
+  --mat-snack-bar-supporting-text-color: #fff;
+  --mat-snack-bar-button-color: #fff;
+}
+
+.mat-mdc-snack-bar-container.booking-error-snackbar .mat-mdc-snackbar-surface {
+  background-color: #dc3545 !important;
+  color: #fff !important;
+}
+
+.mat-mdc-snack-bar-container.booking-error-snackbar .mdc-snackbar__label {
+  color: #fff !important;
+}
+
+.mat-mdc-snack-bar-container.booking-error-snackbar .mat-mdc-button {
+  color: #fff !important;
+}
+
+/* Importing Bootstrap SCSS file. */
+@import 'bootstrap/scss/bootstrap';
