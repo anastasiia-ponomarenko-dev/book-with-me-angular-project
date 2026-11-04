@@ -1,5 +1,7 @@
+import { Booking } from '../../booking/shared/booking.model'
+
 export interface IRental {
-  _id?: string
+  _id: string
   id: number
   title: string
   city: string
@@ -12,4 +14,5 @@ export interface IRental {
   dailyRate: number
   shared: boolean
   createdAt: string
+  bookings: Booking[]
 }

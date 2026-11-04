@@ -1,6 +1,9 @@
 @import 'variables';
 
 .booking {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 20px;
   border: 1px solid $light-gray-color;
 
@@ -36,4 +39,32 @@
     font-size: 13px;
     font-weight: 300;
   }
+}
+.booking-error {
+  margin-top: 8px;
+  margin-bottom: 15px;
+  color: #dc3545;
+  font-size: 14px;
+}
+
+.booking form {
+  width: 100%;
+  max-width: 100%;
+}
+
+.booking-date-field {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.booking-date-field input {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.booking-date-field mat-date-range-input {
+  width: 100%;
+  min-width: 0;
 }

@@ -11,6 +11,7 @@ import { Injectable, inject, signal } from '@angular/core'
 class DecodedToken {
   exp = 0
   username = ''
+  userId = ''
 }
 
 @Injectable({ providedIn: 'root' })
@@ -26,6 +27,9 @@ export class UserService {
       this.decodedToken = jwtDecode<DecodedToken>(token)
       this.isAuth.set(this.checkToken())
     }
+  }
+  getUserId(): string | null {
+    return this.decodedToken.userId ?? null
   }
 
   private saveToken(token: string): string {

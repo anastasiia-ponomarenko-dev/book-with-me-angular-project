@@ -21,10 +21,10 @@ export class Register {
   }
   formData = new FormGroup(
     {
-      username: new FormControl('testUser', Validators.required),
-      email: new FormControl('test@gmail.com', [Validators.required, Validators.email]),
-      password: new FormControl('1234', Validators.required),
-      passwordConfirmation: new FormControl('1234', Validators.required),
+      username: new FormControl('', Validators.required),
+      email: new FormControl('', [Validators.required, Validators.email]),
+      password: new FormControl('', Validators.required),
+      passwordConfirmation: new FormControl('', Validators.required),
     },
     { validators: this.passwordMatchlidator },
   )

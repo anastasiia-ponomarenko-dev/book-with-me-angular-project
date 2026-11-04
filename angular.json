@@ -29,19 +29,16 @@
                 "input": "public"
               }
             ],
-            "scripts": [
-  "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
-             ],
-            "styles": [ 
+            "scripts": ["node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"],
+            "styles": [
               "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "src/styles.scss"
             ],
             "stylePreprocessorOptions": {
-              "includePaths": [
-                "src/styles"
-              ]
-            }
+              "includePaths": ["src/styles"]
+            },
+            "polyfills": ["@angular/localize/init"]
           },
           "configurations": {
             "production": {
