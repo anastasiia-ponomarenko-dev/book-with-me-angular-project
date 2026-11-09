@@ -1,0 +1,17 @@
+<section class="rentalListing">
+  @if(rentals().length > 0){
+  <div>
+    <h1 class="page-title">Find your Rental in {{ city | ucwords}}</h1>
+  </div>
+  } @if (searchError) {
+  <div><h1 class="page-title">{{ searchError | ucwords}}</h1></div>
+  }
+
+  <div class="row">
+    @for (rental of rentals(); track rental._id) {
+    <div class="col-md-3 col-xs-6">
+      <app-rental-list-item [rental]="rental" />
+    </div>
+    }
+  </div>
+</section>

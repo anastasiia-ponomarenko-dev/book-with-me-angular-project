@@ -4,12 +4,10 @@
   padding: 20px;
   margin-bottom: 40px;
 
-
   .bwm-search {
     height: 50px;
     width: 300px;
   }
-
 
   .navbar-brand {
     margin-right: 30px;
@@ -19,23 +17,52 @@
     font-weight: 500;
   }
 
-
   .nav-item {
     font-size: 14px;
   }
-
 
   .btn-bwm-search {
     border-color: $main-color;
     color: $main-color;
 
-
-    &:hover, &:focus, &:active {
+    &:hover,
+    &:focus,
+    &:active {
       background-color: transparent;
       border-color: $main-color !important;
       color: $main-color !important;
       box-shadow: none;
     }
+  }
+
+  form {
+    position: relative;
+  }
+
+  .city-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 300px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    z-index: 1000;
+  }
+
+  .city-suggestion {
+    padding: 8px 12px;
+    cursor: pointer;
+
+    &:hover {
+      background: #f5f5f5;
+    }
+  }
+  .dropdown-toggle{
+    cursor: pointer;
+  }
+  .dropdown-item{
+    font-size: 14px;
   }
 }
 

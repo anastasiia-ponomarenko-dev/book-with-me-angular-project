@@ -2,7 +2,14 @@
   <div class="upper-section">
     <div class="row">
       <div class="col-md-6">
-        <img src="{{rental?.image}}" alt="" />
+        <img
+          [src]="
+    rental.image.startsWith('http') || rental.image.startsWith('/images/')
+      ? rental.image
+      : 'http://localhost:3001/uploads/' + rental.image
+  "
+          alt=""
+        />
       </div>
       <div class="col-md-6">
         <app-map [location]="rental?.street + ', ' + rental?.city "></app-map>
@@ -16,6 +23,10 @@
       <div class="col-md-8">
         <div class="rental">
           <h2 class="rental-type {{rental?.category}}">{{rental?.shared ? 'Shared' : 'Occupate'}} {{rental?.category}}</h2>
+          <div class="rental-owner">
+            <img src="https://i.ibb.co/yFd7420R/pexels-agzn-5233032.jpg" alt="" />
+            <span>{{rental?.user?.username}}</span>
+          </div>
           <h1 class="rental-title">{{rental?.title}}</h1>
           <h2 class="rental-city">{{rental?.city |ucwords }}</h2>
           <div class="rental-room-info">

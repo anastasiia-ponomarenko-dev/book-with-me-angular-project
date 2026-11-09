@@ -7,6 +7,13 @@
   padding: 20px;
   border: 1px solid $light-gray-color;
 
+  a{
+    
+    color: $light-gray-color;
+    padding: 15px;
+    text-decoration: none;
+  }
+
   .btn-confirm {
     background-color: #FF5A5F;
     font-size: 17px;

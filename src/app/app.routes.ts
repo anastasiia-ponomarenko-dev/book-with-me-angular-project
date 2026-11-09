@@ -3,14 +3,17 @@ import { Register } from './auth/register/register'
 import { AuthGuard } from './auth/shared/auth.guard'
 import { UserInformation } from './common/user-information/user-information'
 import { Rental } from './rental/rental'
+import { RentalCreate } from './rental/rental-create/rental-create'
 import { RentalDetail } from './rental/rental-detail/rental-detail'
 import { RentalList } from './rental/rental-list/rental-list'
+import { RentalSearch } from './rental/rental-search/rental-search'
 import { rentalResolver } from './rental/shared/rental-detail.resolver'
 
 import { Routes } from '@angular/router'
 
 export const routes: Routes = [
   { path: '', redirectTo: '/rentals', pathMatch: 'full' },
+
   {
     path: 'rentals',
     component: Rental,
@@ -19,13 +22,14 @@ export const routes: Routes = [
         path: '',
         component: RentalList,
       },
+      { path: 'new', component: RentalCreate, canActivate: [AuthGuard] },
+      { path: ':city/homes', component: RentalSearch },
       {
         path: ':rentalId',
         component: RentalDetail,
         resolve: {
           rental: rentalResolver,
         },
-        canActivate: [AuthGuard],
       },
     ],
   },

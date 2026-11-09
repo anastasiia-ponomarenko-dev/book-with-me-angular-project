@@ -2,9 +2,25 @@
   <div class="container-fluid">
     <a class="navbar-brand" routerLink="/rentals"> BookWithMe </a>
 
-    <form class="d-flex">
-      <input class="form-control me-2 bwm-search btn-bwm-search" type="search" placeholder="Search" aria-label="Search" />
-
+    <form class="d-flex" (ngSubmit)="searchCity(cityInput.value)">
+      <input
+        #cityInput
+        [ngModel]="searchValue()"
+        (ngModelChange)="searchValue.set($event)"
+        name="city"
+        class="form-control me-2 bwm-search btn-bwm-search"
+        type="search"
+        placeholder="Search"
+        aria-label="Search"
+        (input)="searchCities(cityInput.value)"
+      />
+      @if(cities().length > 0){
+      <div class="city-suggestions">
+        @for(city of cities(); track city){
+        <div class="city-suggestion" (click)="searchCity(city)">{{city}}</div>
+        }
+      </div>
+      }
       <button class="btn btn-outline-success" type="submit">Search</button>
     </form>
 
@@ -33,6 +49,21 @@
         <li class="nav-item">
           <a class="nav-link" routerLink="/user-info"> Hello, {{auth.getUsername()}} !</a>
         </li>
+        <div class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            id="navbarDropdownMenuLink"
+            data-bs-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            Owner Section
+          </a>
+          <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+            <a class="dropdown-item" routerLink="/rentals/new">Create Rental</a>
+          </div>
+        </div>
+
         <li class="nav-item">
           <button class="nav-link" (click)="logout()">Logout</button>
         </li>
