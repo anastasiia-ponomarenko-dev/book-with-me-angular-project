@@ -1,5 +1,13 @@
 <div class="card bwm-card">
-  <img class="card-img-top" [src]="rental?.image" [alt]="rental?.title" />
+  <img
+    class="card-img-top"
+    [src]="
+    rental?.image.startsWith('http') || rental?.image.startsWith('/images/')
+      ? rental.image
+      : 'http://localhost:3001/uploads/' + rental?.image
+  "
+    [alt]="rental?.title"
+  />
 
   <div class="card-block">
     <h6 class="card-subtitle {{rental?.category}}">Whole {{ rental?.category }} &#183; {{ rental?.city }}</h6>

@@ -5,7 +5,11 @@
   </h3>
 
   <hr />
-
+  @if(!auth.isAuthenticated()){
+  <div>
+    <button class="btn btn-danger btn-confirm btn-block"><a routerLink="/auth">Login and book this place today</a></button>
+  </div>
+  }@else{
   <form [formGroup]="bookingForm" (ngSubmit)="onBooking(content)">
     <mat-form-field class="booking-date-field">
       <mat-label>Dates</mat-label>
@@ -33,8 +37,7 @@
   </form>
   @if (bookingError) {
   <div class="booking-error" role="alert">{{ bookingError }}</div>
-  }
-
+  } }
   <div class="form-group">
     <hr />
 

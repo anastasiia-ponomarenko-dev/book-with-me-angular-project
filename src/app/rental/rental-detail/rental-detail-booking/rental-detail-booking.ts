@@ -15,6 +15,7 @@ import { MatCalendarCellClassFunction, MatDatepickerModule } from '@angular/mate
 import { MatFormFieldModule } from '@angular/material/form-field'
 import { MatInputModule } from '@angular/material/input'
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar'
+import { RouterLink } from '@angular/router'
 
 @Component({
   imports: [
@@ -25,6 +26,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar'
     MatNativeDateModule,
     NgbModalModule,
     MatSnackBarModule,
+    RouterLink,
   ],
   selector: 'app-rental-detail-booking',
   styleUrl: './rental-detail-booking.scss',
@@ -55,7 +57,7 @@ export class RentalDetailBooking implements OnInit {
   private helper = inject(HelperService)
   private modalService = inject(NgbModal)
   private bookingService = inject(BookingService)
-  private auth = inject(UserService)
+  protected auth = inject(UserService)
   private snackBar = inject(MatSnackBar)
   private cdr = inject(ChangeDetectorRef)
 

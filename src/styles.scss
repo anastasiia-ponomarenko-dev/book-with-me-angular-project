@@ -44,14 +44,19 @@ p {
 }
 
 .apartment {
-  color: orange;
+  color: orange !important;
 }
 .house {
-  color: blue;
+  color: blue  !important;
 }
 .condo {
-  color: purple;
+  color: purple !important;
 }
+.page-title {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  } 
 .bwm-form {
   color: $main-text-color;
 
@@ -100,7 +105,7 @@ p {
     background-color: $main-color;
     margin-top: 40px;
     color: #f1f1f1;
-    border-radius: 15%;
+    border-radius: 10px;
   }
 }
 .booked-date .mat-calendar-body-cell-content {
