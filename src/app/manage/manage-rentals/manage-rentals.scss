@@ -1,0 +1,92 @@
+@use 'variables' as *;
+
+#userRentals {
+  .card {
+    margin-bottom: 20px;
+  }
+
+  .card-block {
+    padding: 20px;
+  }
+  .empty-rentals {
+  width: 100%;
+  padding: 60px 24px;
+  text-align: center;
+
+  background-color: #f8f9fa;
+  border: 1px dashed #d6d6d6;
+  border-radius: 12px;
+
+  h3 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: #6c757d;
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+
+  
+}
+
+  .card-title {
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+ 
+  .btn-bwm {
+    font-size: 14px;
+    color: white;
+    background-color: $main-color;
+    padding: 10px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+   margin-left: 15px;
+  }
+
+  .btn-delete {
+    float: right;
+    font-size: 10px;
+  }
+
+  .btn-success, .btn-danger {
+    font-size: 12px;
+  }
+
+  .card-footer {
+    font-size: 12px;
+
+    p {
+      display: inline-block;
+      line-height: 40px;
+      margin: 0;
+    }
+
+    .confirm-message {
+      font-weight: bold;
+      margin-right: 10px
+    }
+  }
+
+  .btn-bookings {
+    border-color: $main-color;
+    background-color: transparent;
+    color: $main-color;
+
+    &:hover, &:focus {
+      border-color: $main-color !important;
+      background-color: transparent !important;
+      color: $main-color !important;
+    }
+  }
+}
+
+.bookings-inner-container {
+  p {
+    font-size: 14px;
+    margin-bottom: 0px;
+  }
+}

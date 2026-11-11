@@ -4,6 +4,9 @@
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
+@use 'variables' as *;
+/* Importing Bootstrap SCSS file. */
+@import 'bootstrap/scss/bootstrap';
 
 html {
   height: 100%;
@@ -28,7 +31,7 @@ body {
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these
   // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
+  background-color: #fff;
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
 
@@ -36,12 +39,13 @@ body {
   margin: 0;
   height: 100%;
 }
-@import './variables';
+
 html,
 body,
 p {
   color: $main-text-color;
 }
+ 
 
 .apartment {
   color: orange !important;
@@ -90,7 +94,7 @@ p {
   .form-text {
     font-size: 13px;
   }
-
+  
   .catchphrase {
     text-align: center;
     font-size: 42px;
@@ -154,6 +158,18 @@ p {
 .mat-mdc-snack-bar-container.booking-error-snackbar .mat-mdc-button {
   color: #fff !important;
 }
+.btn-ghost{
+    background-color: transparent;
+    color: $main-color;
+    border: 1px solid $main-color;
+    font-size: 14px;
+    margin-right: 10px;
 
-/* Importing Bootstrap SCSS file. */
-@import 'bootstrap/scss/bootstrap';
+    &:hover, &:focus{
+      background-color: $main-color;
+      color: white;
+      border: 1px solid white;
+    }
+  }
+
+

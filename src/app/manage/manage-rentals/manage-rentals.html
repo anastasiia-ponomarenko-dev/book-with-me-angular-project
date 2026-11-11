@@ -1,0 +1,112 @@
+<section id="userRentals">
+  <h1 class="page-title">My Rentals</h1>
+
+  @if (loading()) {
+  <p>Loading rentals...</p>
+  } @else if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+  } @else if (rentals().length === 0) {
+  <div class="empty-rentals">
+    <div class="empty-rentals-icon">
+      <i class="bi bi-house-add"></i>
+    </div>
+
+    <h3>No Rentals Yet</h3>
+
+    <p>You haven't listed any properties yet. Create your first rental and start welcoming guests!</p>
+
+    <a class="btn btn-bwm" routerLink="/rentals/new"> + Create Your First Rental </a>
+  </div>
+  } @else {
+  <div class="row">
+    @for (rental of rentals(); track rental._id) {
+    <div class="col-md-4">
+      <div class="card text-center">
+        <div class="card-body">
+          <h4 class="card-title">{{ rental.title }} - {{ rental.city | ucwords}}</h4>
+
+          <a class="btn btn-ghost" [routerLink]="['/rentals', rental._id]"> Go to Rental </a>
+
+          @if (rental.bookings?.length > 0) {
+          <app-manage-rentals-booking [bookings]="rental.bookings"> </app-manage-rentals-booking>
+          }
+        </div>
+
+        <div class="card-footer text-muted">
+          <p>Created at: {{ rental.createdAt | date:'dd.MM.yyyy'}}</p>
+
+          @if (rental.deletedAt) {
+          <button
+            type="button"
+            class="btn btn-bwm"
+            [disabled]="processingRentalId() === rental._id"
+            (click)="openRestoreModal(restoreModal)"
+          >
+            Restore Rental
+          </button>
+          <ng-template #restoreModal let-modal>
+            <div class="modal-header">
+              <h4>Restore Rental</h4>
+              <button type="button" class="btn-close ms-auto" aria-label="Close" (click)="modal.dismiss()"></button>
+            </div>
+            <div class="modal-body">
+              <p>
+                Are you sure you want to restore
+                <strong>{{ rental.title }}</strong>?
+              </p>
+              @if (actionError()) {
+              <div text="text-center" class="text-danger">{{ actionError() }}</div>
+              }
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">No</button>
+
+              <button
+                type="button"
+                class="btn btn-danger"
+                [disabled]="processingRentalId() === rental._id"
+                (click)="restoreRental(rental._id, modal)"
+              >
+                Yes
+              </button>
+            </div>
+          </ng-template>
+          } @else {
+          <button type="button" class="btn btn-bwm" [disabled]="processingRentalId() === rental._id" (click)="openDeleteModal(deleteModal)">
+            Delete
+          </button>
+          }
+          <ng-template #deleteModal let-modal>
+            <div class="modal-header">
+              <h4>Delete Rental</h4>
+              <button type="button" class="btn-close ms-auto" aria-label="Close" (click)="modal.dismiss()"></button>
+            </div>
+            <div class="modal-body">
+              <p>
+                Are you sure you want to delete
+                <strong>{{ rental.title }}</strong>?
+              </p>
+              @if (actionError()) {
+              <div text="text-center" class="text-danger">{{ actionError() }}</div>
+              }
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">No</button>
+
+              <button
+                type="button"
+                class="btn btn-danger"
+                [disabled]="processingRentalId() === rental._id"
+                (click)="confirmDelete(rental._id, modal)"
+              >
+                Yes
+              </button>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+  }
+</section>
