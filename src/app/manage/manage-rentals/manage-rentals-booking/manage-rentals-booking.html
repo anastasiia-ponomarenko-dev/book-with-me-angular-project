@@ -1,0 +1,29 @@
+<button class="btn btn-ghost" (click)="modalService.open(bookingModal)">Show Bookings</button>
+<!-- Click event to open modal, dont forget to inject modal service in .ts file -->
+
+<ng-template #bookingModal let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title title">Made Bookings</h4>
+    <button type="button" class="btn-close ms-auto" aria-label="Close" (click)="d('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    @for (booking of bookings(); track booking._id) {
+    <div class="bookings-inner-container">
+      <p><span>Date:</span> {{booking.startAt |date:'dd.MM.yyyy' }} - {{booking.endAt|date:'dd.MM.yyyy' }}</p>
+
+      <p><span>Guests:</span> {{booking.guests}}</p>
+
+      <p><span>Total Price:</span> {{booking.totalPrice}} $</p>
+
+      @if (!$last) {
+      <hr />
+      }
+    </div>
+    }@empty {
+    <p>No bookings found.</p>
+    }
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-bwm" (click)="c('Close click')">Cancel</button>
+  </div>
+</ng-template>

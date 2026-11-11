@@ -19,4 +19,5 @@ export interface IRental {
     username: string
   }
   bookings: Booking[]
+  deletedAt?: string | null
 }

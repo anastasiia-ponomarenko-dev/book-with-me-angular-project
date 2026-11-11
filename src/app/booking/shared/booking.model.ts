@@ -10,7 +10,13 @@ export interface Booking {
   totalPrice: number
   days: number
   createdAt: string
-  rental: IRental
+  rental: IRental | null
+  rentalSnapshot?: {
+    title: string
+    city: string
+    category: string
+    image: string
+  }
   user: string
 }
 

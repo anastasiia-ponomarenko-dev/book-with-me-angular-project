@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
   <div class="container-fluid">
-    <a class="navbar-brand" routerLink="/rentals"> BookWithMe </a>
+    <a class="navbar-brand" routerLink="/rentals"> BookWithMe<img src="favicon.ico" alt="" /> </a>
 
     <form class="d-flex" (ngSubmit)="searchCity(cityInput.value)">
       <input
@@ -8,7 +8,7 @@
         [ngModel]="searchValue()"
         (ngModelChange)="searchValue.set($event)"
         name="city"
-        class="form-control me-2 bwm-search btn-bwm-search"
+        class="form-control me-2 bwm-search"
         type="search"
         placeholder="Search"
         aria-label="Search"
@@ -21,7 +21,7 @@
         }
       </div>
       }
-      <button class="btn btn-outline-success" type="submit">Search</button>
+      <button class="btn btn-bwm-search" type="submit">Search</button>
     </form>
 
     <button
@@ -53,17 +53,22 @@
           <a
             class="nav-link dropdown-toggle"
             id="navbarDropdownMenuLink"
+            role="button"
             data-bs-toggle="dropdown"
             aria-haspopup="true"
             aria-expanded="false"
           >
             Owner Section
           </a>
+
           <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-            <a class="dropdown-item" routerLink="/rentals/new">Create Rental</a>
+            <a class="dropdown-item" routerLink="/rentals/new"> Create Rental </a>
+
+            <a class="dropdown-item" routerLink="/manage/rentals"> Manage Rentals </a>
+
+            <a class="dropdown-item" routerLink="/manage/bookings"> Manage Bookings </a>
           </div>
         </div>
-
         <li class="nav-item">
           <button class="nav-link" (click)="logout()">Logout</button>
         </li>

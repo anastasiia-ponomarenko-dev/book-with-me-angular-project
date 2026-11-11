@@ -1,6 +1,7 @@
-@import "variables";
+@use 'variables' as *;
 
 .navbar {
+  background-color: #f8f9fa;
   padding: 20px;
   margin-bottom: 40px;
 
@@ -15,6 +16,10 @@
     letter-spacing: 1px;
     color: $main-color;
     font-weight: 500;
+    img{
+      margin-top: 15px;
+      height: 20px;
+    }
   }
 
   .nav-item {
@@ -22,15 +27,15 @@
   }
 
   .btn-bwm-search {
-    border-color: $main-color;
-    color: $main-color;
+    border-color: $main-color ;
+    color: $main-color ;
+    background-color: transparent;
 
     &:hover,
-    &:focus,
-    &:active {
-      background-color: transparent;
-      border-color: $main-color !important;
-      color: $main-color !important;
+    &:focus, &:active {
+      background-color: $main-color !important;
+      border-color: white !important;
+      color: white !important;
       box-shadow: none;
     }
   }
@@ -63,6 +68,10 @@
   }
   .dropdown-item{
     font-size: 14px;
+    &:focus,
+    &:active{
+      background-color: $main-color;
+    }
   }
 }
 

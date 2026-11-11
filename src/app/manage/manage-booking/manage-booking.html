@@ -1,0 +1,47 @@
+<section id="userBookings">
+  <h1 class="page-title">My Bookings</h1>
+
+  @if (loading()) {
+  <p>Loading bookings...</p>
+  } @else if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+  } @else if (bookings().length === 0) {
+  <div class="empty-bookings">
+    <div class="empty-bookings-icon">
+      <i class="bi bi-house-add"></i>
+    </div>
+    <h3>No Bookings Yet</h3>
+    <p>You have no bookings created. Go to rentals section and book your place today.</p>
+
+    <a class="btn btn-bwm" routerLink="/rentals"> Available Rentals </a>
+  </div>
+  } @else {
+  <div class="row">
+    @for (booking of bookings(); track booking._id) {
+    <div class="col-md-4">
+      <div class="card text-center">
+        <div class="card-header">{{ booking.rental?.category || booking.rentalSnapshot?.category || 'Rental unavailable' }}</div>
+
+        <div class="card-body">
+          <h4 class="card-title">{{ booking.rental?.title || booking.rentalSnapshot?.title || 'Deleted Rental' }}</h4>
+
+          <p>{{ booking.rental?.city || booking.rentalSnapshot?.city |ucwords }}</p>
+          <p class="booking-days">{{ booking.startAt | date:'dd.MM.yyyy' }} - {{ booking.endAt | date:'dd.MM.yyyy' }}</p>
+
+          <p class="booking-price">Price: {{ booking.totalPrice }} $</p>
+
+          @if (booking.rental) {
+          <a class="btn btn-bwm" [routerLink]="['/rentals', booking.rental._id]"> Go to Rental </a>
+          } @else {
+          <p class="text-muted">This rental is no longer available.</p>
+          }
+        </div>
+        <div class="card-footer text-muted text-center">
+          <p>Created at: {{ booking.createdAt | date:'dd.MM.yyyy'}}</p>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+  }
+</section>
