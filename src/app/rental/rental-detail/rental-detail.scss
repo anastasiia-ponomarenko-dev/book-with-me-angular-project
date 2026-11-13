@@ -66,17 +66,20 @@
         margin-bottom: 30px;
       }
 
-      &-assets {
-        .title {
-          margin-bottom: 10px;
-          font-weight: 700;
-          font-size: 22px;
+      .rental-assets {
+       .row {
+        row-gap: 10px;
         }
+
         span {
-          display: block;
-          margin-bottom: 15px;
-          font-weight: 300;
+        display: block;
         }
+
+       i {
+        width: 24px;
+       margin-right: 8px;
+       text-align: center;
+       }
       }
     }
   }

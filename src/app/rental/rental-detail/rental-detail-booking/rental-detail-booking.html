@@ -28,7 +28,11 @@
     <div class="form-group">
       <label for="guests">Guests</label>
 
-      <input type="number" class="form-control" id="guests" formControlName="guests" min="1" />
+      <input type="number" class="form-control" formControlName="guests" min="1" [max]="rental.guests" />
+
+      @if (bookingForm.controls.guests.hasError('max')) {
+      <div class="text-danger mt-1">Maximum {{ rental.guests }} guests allowed.</div>
+      }
     </div>
 
     <br />
