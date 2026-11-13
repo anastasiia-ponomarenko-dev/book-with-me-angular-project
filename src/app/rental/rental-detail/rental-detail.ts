@@ -1,7 +1,7 @@
 import { NgPipesModule } from 'ngx-pipes'
 
 import { Map } from '../../common/map/map'
-import { IRental } from '../shared/rental.model'
+import { IRental, RENTAL_AMENITIES } from '../shared/rental.model'
 
 import { RentalDetailBooking } from './rental-detail-booking/rental-detail-booking'
 
@@ -16,6 +16,7 @@ import { ActivatedRoute } from '@angular/router'
 })
 export class RentalDetail {
   private route = inject(ActivatedRoute)
+  rentalAmenities = RENTAL_AMENITIES
 
   rental: IRental = this.route.snapshot.data['rental']
 }

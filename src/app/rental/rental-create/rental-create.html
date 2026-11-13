@@ -33,22 +33,65 @@
             </select>
           </div>
 
-          <div class="form-group">
-            <label for="image">Image</label>
+          <div class="mb-3">
+            <label for="image" class="form-label"> Rental Image </label>
+
             <input
-              type="file"
-              name="image"
-              accept="image/*"
-              class="form-control"
+              #imageInput
               id="image"
+              type="file"
+              class="form-control"
+              accept=".jpg,.jpeg,.png,.webp"
               (change)="onImageSelected($event)"
-              placeholder="Upload file..."
             />
+
+            <small class="text-muted"> JPG, PNG or WebP. Maximum size: 5 MB. </small>
+
+            @if (imageError()) {
+            <div class="text-danger mt-2">{{ imageError() }}</div>
+            } @if (previewImage()) {
+            <div class="rental-image-preview mt-3">
+              <img [src]="previewImage()" alt="New rental preview" />
+            </div>
+
+            <button type="button" class="btn btn-bwm mt-2" (click)="cancelImageChange(); imageInput.value = ''">Remove Image</button>
+            }
           </div>
 
           <div class="form-group">
             <label for="bedrooms">Bedrooms</label>
             <input type="number" formControlName="bedrooms" class="form-control" id="bedrooms" />
+          </div>
+          <div class="mb-3">
+            <label for="guests" class="form-label">Maximum Guests</label>
+            <input id="guests" type="number" min="1" class="form-control" formControlName="guests" />
+          </div>
+
+          <div class="mb-3">
+            <label for="beds" class="form-label">Beds</label>
+            <input id="beds" type="number" min="1" class="form-control" formControlName="beds" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Amenities</label>
+
+            <div class="row">
+              @for (amenity of rentalAmenities; track amenity.value) {
+              <div class="col-md-6 mb-2">
+                <div class="form-check">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    [id]="amenity.value"
+                    [checked]="formRental.controls.amenities.value.includes(amenity.value)"
+                    (change)="onAmenityChange(amenity.value, $any($event.target).checked)"
+                  />
+
+                  <label class="form-check-label" [for]="amenity.value"> {{ amenity.label }} </label>
+                </div>
+              </div>
+              }
+            </div>
           </div>
 
           <div class="form-group">

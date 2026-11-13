@@ -34,6 +34,9 @@ export class RentalService {
       deletedAt: null
     }>(`http://localhost:3001/api/v1/rentals/${rentalId}/restore`, {})
   }
+  updateRental(rentalId: string, formData: FormData): Observable<IRental> {
+    return this.http.patch<IRental>(`http://localhost:3001/api/v1/rentals/${rentalId}`, formData)
+  }
 
   getRental(id: string): Observable<IRental> {
     return this.http.get<IRental>(`http://localhost:3001/api/v1/rentals/${id}`)

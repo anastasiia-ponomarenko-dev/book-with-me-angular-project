@@ -8,6 +8,7 @@ import { ManageRentals } from './manage/manage-rentals/manage-rentals'
 import { Rental } from './rental/rental'
 import { RentalCreate } from './rental/rental-create/rental-create'
 import { RentalDetail } from './rental/rental-detail/rental-detail'
+import { RentalEdit } from './rental/rental-edit/rental-edit'
 import { RentalList } from './rental/rental-list/rental-list'
 import { RentalSearch } from './rental/rental-search/rental-search'
 import { rentalResolver } from './rental/shared/rental-detail.resolver'
@@ -27,6 +28,11 @@ export const routes: Routes = [
       },
       { path: 'new', component: RentalCreate, canActivate: [AuthGuard] },
       { path: ':city/homes', component: RentalSearch },
+      {
+        path: ':rentalId/edit',
+        component: RentalEdit,
+        canActivate: [AuthGuard],
+      },
       {
         path: ':rentalId',
         component: RentalDetail,

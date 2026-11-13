@@ -39,7 +39,7 @@ export class RentalDetailBooking implements OnInit {
   bookingForm = new FormGroup({
     startDate: new FormControl<Date | null>(null, Validators.required),
     endDate: new FormControl<Date | null>(null, Validators.required),
-    guests: new FormControl<number | null>(null, Validators.required),
+    guests: new FormControl<number>(1, { nonNullable: true, validators: [Validators.required, Validators.min(1)] }),
   })
 
   newBooking: CreateBooking = {
@@ -63,6 +63,9 @@ export class RentalDetailBooking implements OnInit {
 
   ngOnInit(): void {
     this.getBookedOutDates()
+    this.bookingForm.controls.guests.addValidators(Validators.max(this.rental.guests))
+
+    this.bookingForm.controls.guests.updateValueAndValidity()
   }
 
   private checkForInvalidDates(date: Date): boolean {
@@ -115,7 +118,9 @@ export class RentalDetailBooking implements OnInit {
   }
 
   onBooking(content: TemplateRef<unknown>): void {
-    const value = this.bookingForm.value
+    const value = this.bookingForm.getRawValue()
+
+    this.bookingError = ''
 
     if (!value.startDate || !value.endDate) {
       this.bookingError = 'Choose dates of your booking!'
@@ -137,9 +142,16 @@ export class RentalDetailBooking implements OnInit {
       return
     }
 
-    const guests = Number(value.guests)
-    if (guests === 0) {
-      this.bookingError = 'Number of guests cannot be zero or less!'
+    const guests = value.guests
+
+    if (!Number.isInteger(guests) || guests < 1) {
+      this.bookingError = 'Number of guests must be at least 1!'
+
+      return
+    }
+
+    if (guests > this.rental.guests) {
+      this.bookingError = `Maximum ${this.rental.guests} guests allowed!`
 
       return
     }
@@ -148,7 +160,7 @@ export class RentalDetailBooking implements OnInit {
 
     this.newBooking.endAt = this.helper.formatBookingDate(value.endDate)
 
-    this.newBooking.guests = value.guests ?? 0
+    this.newBooking.guests = guests
     this.newBooking.days = days
     this.newBooking.totalPrice = days * this.rental.dailyRate
     this.newBooking.rental = this.rental._id

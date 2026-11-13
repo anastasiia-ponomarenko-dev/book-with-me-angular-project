@@ -1,0 +1,14 @@
+.rental-image-preview {
+  width: 100%;
+  max-width: 450px;
+  height: 260px;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

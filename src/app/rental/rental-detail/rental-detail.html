@@ -28,27 +28,29 @@
             <span>{{rental?.user?.username}}</span>
           </div>
           <h1 class="rental-title">{{rental?.title}}</h1>
-          <h2 class="rental-city">{{rental?.city |ucwords }}</h2>
+          <h2 class="rental-city">{{rental?.city |ucwords }} @if(rental?.country){ , {{rental?.country| ucwords}} }</h2>
+
           <div class="rental-room-info">
-            <span><i class="fa-solid fa-house"></i>{{rental?.bedrooms}} bedrooms</span>
-            <span><i class="fa fa-user"></i> {{rental?.bedrooms + 4}} guests</span>
-            <span><i class="fa fa-bed"></i> {{rental?.bedrooms + 2}} beds</span>
+            <span><i class="fa-solid fa-house"></i> <strong>{{ rental?.bedrooms ?? 1 }}</strong> Bedrooms </span>
+
+            <span> <i class="fa fa-user"></i><strong>{{ rental?.guests ?? 1 }}</strong> Guests </span>
+
+            <span><i class="fa fa-bed"></i> <strong>{{ rental?.beds ?? 1 }}</strong> Beds </span>
           </div>
           <p class="rental-description">{{rental?.description}}</p>
           <hr />
           <div class="rental-assets">
             <h3 class="title">Assets</h3>
+
             <div class="row">
+              @for (amenity of rentalAmenities; track amenity.value) { @if (rental?.amenities?.includes(amenity.value)) {
               <div class="col-md-6">
-                <span><i class="fa fa-asterisk"></i> Cooling</span>
-                <span><i class="fa fa-thermometer"></i> Heating</span>
-                <span><i class="fa fa-location-arrow"></i> Iron</span>
+                <span>
+                  <i [class]="amenity.icon"></i>
+                  {{ amenity.label }}
+                </span>
               </div>
-              <div class="col-md-6">
-                <span><i class="fa fa-desktop"></i> Working area</span>
-                <span><i class="fa-solid fa-socks"></i> Washing machine</span>
-                <span><i class="fa-solid fa-kitchen-set"></i> Dishwasher</span>
-              </div>
+              } }
             </div>
           </div>
         </div>

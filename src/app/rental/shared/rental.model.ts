@@ -11,6 +11,9 @@ export interface IRental {
   category: string
   image: string
   bedrooms: number
+  guests: number
+  beds: number
+  amenities: RentalAmenity[]
   description: string
   dailyRate: number
   shared: boolean
@@ -21,3 +24,21 @@ export interface IRental {
   bookings: Booking[]
   deletedAt?: string | null
 }
+
+export enum RentalAmenity {
+  Cooling = 'COOLING',
+  Heating = 'HEATING',
+  Iron = 'IRON',
+  WorkingArea = 'WORKING_AREA',
+  WashingMachine = 'WASHING_MACHINE',
+  Dishwasher = 'DISHWASHER',
+}
+
+export const RENTAL_AMENITIES = [
+  { value: RentalAmenity.Cooling, label: 'Cooling', icon: 'fa fa-asterisk' },
+  { value: RentalAmenity.Heating, label: 'Heating', icon: 'fa fa-thermometer' },
+  { value: RentalAmenity.Iron, label: 'Iron', icon: 'fa fa-location-arrow' },
+  { value: RentalAmenity.WorkingArea, label: 'Working area', icon: 'fa fa-desktop' },
+  { value: RentalAmenity.WashingMachine, label: 'Washing machine', icon: 'fa-solid fa-socks' },
+  { value: RentalAmenity.Dishwasher, label: 'Dishwasher', icon: 'fa-solid fa-kitchen-set' },
+]
