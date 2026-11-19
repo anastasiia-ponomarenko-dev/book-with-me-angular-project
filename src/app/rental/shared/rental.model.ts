@@ -19,7 +19,9 @@ export interface IRental {
   shared: boolean
   createdAt: string
   user: {
+    _id: string
     username: string
+    avatar: string | null
   }
   bookings: Booking[]
   deletedAt?: string | null

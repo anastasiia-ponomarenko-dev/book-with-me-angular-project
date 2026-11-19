@@ -17,7 +17,10 @@ export interface Booking {
     category: string
     image: string
   }
-  user: string
+  user: string | { _id: string; username: string; email: string }
+  paymentStatus: 'pending' | 'awaiting_approval' | 'paid' | 'failed' | 'cancelled' | 'refund_pending' | 'declined'
+  ownerAmount: number
+  platformFee: number
 }
 
 export interface CreateBooking {

@@ -68,11 +68,18 @@
     <p>Days: {{ newBooking.days }}</p>
 
     <p>Total price: ${{ newBooking.totalPrice }}</p>
+    @if (clientSecret()) {
+    <app-payment [clientSecret]="clientSecret()!" [bookingId]="bookingId()!" (paymentSuccess)="onPaymentSuccess(modal)"></app-payment>
+    }
   </div>
 
   <div class="modal-footer">
     <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
 
-    <button type="button" class="btn btn-danger" (click)="confirmBooking(modal)">Confirm booking</button>
+    @if (!clientSecret()) {
+    <button type="button" class="btn btn-danger" [disabled]="isSubmitting() || !!clientSecret()" (click)="confirmBooking()">
+      Continue to payment
+    </button>
+    }
   </div>
 </ng-template>

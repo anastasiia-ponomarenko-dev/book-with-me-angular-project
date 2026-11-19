@@ -1,0 +1,10 @@
+ @use 'variables' as *;
+
+ .btn-bwm {
+    background-color: $main-color;
+    color: white;
+    font-size: 14px;
+    padding: 15px;
+    margin: 0;
+    border-radius: 8px; 
+  }

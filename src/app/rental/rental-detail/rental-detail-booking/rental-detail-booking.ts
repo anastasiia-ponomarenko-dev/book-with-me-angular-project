@@ -1,14 +1,17 @@
+/* eslint-disable no-console */
 import { NgbModal, NgbModalModule, NgbModalRef } from '@ng-bootstrap/ng-bootstrap'
 import moment from 'moment'
+import { finalize } from 'rxjs'
 
 import { UserService } from '../../../auth/shared/auth.service'
 import { BOOKING_DATE_FORMAT, Booking, CreateBooking } from '../../../booking/shared/booking.model'
 import { BookingService } from '../../../common/service/booking.service'
 import { HelperService } from '../../../common/service/helper.service'
+import { Payment } from '../../../payment/payment'
 import { IRental } from '../../shared/rental.model'
 
 import { HttpErrorResponse } from '@angular/common/http'
-import { ChangeDetectorRef, Component, Input, OnInit, TemplateRef, inject } from '@angular/core'
+import { ChangeDetectorRef, Component, Input, OnInit, TemplateRef, inject, signal } from '@angular/core'
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms'
 import { MatNativeDateModule } from '@angular/material/core'
 import { MatCalendarCellClassFunction, MatDatepickerModule } from '@angular/material/datepicker'
@@ -27,6 +30,7 @@ import { RouterLink } from '@angular/router'
     NgbModalModule,
     MatSnackBarModule,
     RouterLink,
+    Payment,
   ],
   selector: 'app-rental-detail-booking',
   styleUrl: './rental-detail-booking.scss',
@@ -53,6 +57,7 @@ export class RentalDetailBooking implements OnInit {
   bookingError = ''
   bookedOutDates: string[] = []
   myBookedOutDates: string[] = []
+  clientSecret = signal<string | null>(null)
 
   private helper = inject(HelperService)
   private modalService = inject(NgbModal)
@@ -60,6 +65,8 @@ export class RentalDetailBooking implements OnInit {
   protected auth = inject(UserService)
   private snackBar = inject(MatSnackBar)
   private cdr = inject(ChangeDetectorRef)
+  readonly bookingId = signal<string | null>(null)
+  readonly isSubmitting = signal(false)
 
   ngOnInit(): void {
     this.getBookedOutDates()
@@ -75,24 +82,32 @@ export class RentalDetailBooking implements OnInit {
   }
 
   private getBookedOutDates(): void {
+    console.log(
+      this.bookings.map((booking) => ({
+        status: booking.paymentStatus,
+      })),
+    )
+
     this.bookedOutDates = []
     this.myBookedOutDates = []
 
     const currentUserId = this.auth.getUserId()
 
-    if (!this.bookings || this.bookings.length === 0) {
+    if (!this.bookings?.length) {
       return
     }
 
-    this.bookings.forEach((booking: Booking) => {
-      const dateRange = this.helper.getBookingRangeOfDates(booking.startAt, booking.endAt)
+    this.bookings
+      .filter((booking) => !['cancelled', 'declined'].includes(booking.paymentStatus))
+      .forEach((booking) => {
+        const dateRange = this.helper.getBookingRangeOfDates(booking.startAt, booking.endAt)
 
-      this.bookedOutDates.push(...dateRange)
+        this.bookedOutDates.push(...dateRange)
 
-      if (booking.user === currentUserId) {
-        this.myBookedOutDates.push(...dateRange)
-      }
-    })
+        if (booking.user === currentUserId) {
+          this.myBookedOutDates.push(...dateRange)
+        }
+      })
   }
 
   dateFilter = (date: Date | null): boolean => {
@@ -167,55 +182,78 @@ export class RentalDetailBooking implements OnInit {
 
     this.modalService.open(content)
   }
-  confirmBooking(modal: NgbModalRef): void {
-    this.bookingService.createBooking(this.newBooking).subscribe({
-      next: () => {
-        modal.close()
+  confirmBooking(): void {
+    if (this.isSubmitting()) {
+      return
+    }
 
-        const newDates = this.helper.getBookingRangeOfDates(this.newBooking.startAt, this.newBooking.endAt)
+    this.isSubmitting.set(true)
+    this.bookingError = ''
+    this.bookingError = ''
 
-        this.bookedOutDates.push(...newDates)
-        this.myBookedOutDates.push(...newDates)
+    this.bookingService
+      .createBooking(this.newBooking)
+      .pipe(finalize(() => this.isSubmitting.set(false)))
+      .subscribe({
+        next: (response) => {
+          this.bookingId.set(response._id)
+          this.bookingService.createPaymentIntent(response._id).subscribe({
+            next: ({ clientSecret }) => {
+              this.clientSecret.set(clientSecret)
+              this.cdr.detectChanges()
+            },
 
-        modal.close()
-        this.bookingForm.reset({
-          startDate: null,
-          endDate: null,
-          guests: 1,
-        })
+            error: (error: HttpErrorResponse) => {
+              this.bookingError = error.error?.errors?.[0]?.detail ?? 'Booking created, but payment could not be initialized.'
+              this.snackBar.open(this.bookingError, 'Close', {
+                duration: 5000,
+                horizontalPosition: 'end',
+                verticalPosition: 'top',
+                panelClass: ['booking-error-snackbar'],
+              })
 
-        this.bookingError = ''
-        this.newBooking = {
-          startAt: '',
-          endAt: '',
-          guests: 1,
-          totalPrice: 0,
-          days: 0,
-          rental: this.rental._id ?? '',
-        }
+              this.cdr.detectChanges()
+            },
+          })
+        },
 
-        this.snackBar.open('Booking succesfully created! Check your profile to see your bookings!', 'Close', {
-          duration: 5000,
-          horizontalPosition: 'right',
-          verticalPosition: 'top',
-          panelClass: ['booking-succes-snackbar'],
-        })
-      },
+        error: (error: HttpErrorResponse) => {
+          this.bookingError = error.error?.errors?.[0]?.detail ?? 'An error occurred while creating the booking.'
+          this.snackBar.open(this.bookingError, 'Close', {
+            duration: 5000,
+            horizontalPosition: 'end',
+            verticalPosition: 'top',
+            panelClass: ['booking-error-snackbar'],
+          })
 
-      error: (error: HttpErrorResponse) => {
-        this.bookingError = error.error?.errors?.[0]?.detail ?? 'An error occurred while creating the booking.'
+          this.cdr.detectChanges()
+        },
+      })
+  }
+  onPaymentSuccess(modal: NgbModalRef): void {
+    modal.close('payment-success')
+    this.clientSecret.set(null)
+    this.bookingId.set(null)
+    this.bookingForm.reset({
+      startDate: null,
+      endDate: null,
+      guests: 1,
+    })
 
-        modal.close()
-
-        this.snackBar.open(this.bookingError, 'Close', {
-          duration: 5000,
-          horizontalPosition: 'right',
-          verticalPosition: 'top',
-          panelClass: ['booking-error-snackbar'],
-        })
-
-        this.cdr.detectChanges()
-      },
+    this.newBooking = {
+      startAt: '',
+      endAt: '',
+      guests: 0,
+      totalPrice: 0,
+      days: 0,
+      rental: '',
+    }
+    this.bookingError = ''
+    this.snackBar.open('Payment successful! Waiting for the owner to confirm your booking.', 'Close', {
+      duration: 5000,
+      horizontalPosition: 'end',
+      verticalPosition: 'top',
+      panelClass: ['booking-succes-snackbar'],
     })
   }
 }
