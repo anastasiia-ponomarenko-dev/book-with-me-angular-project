@@ -159,7 +159,7 @@ export class RentalEdit implements OnInit {
       next: (rental) => {
         const currentUserId = this.userService.getUserId()
 
-        if (!currentUserId || String(rental.user) !== currentUserId) {
+        if (!currentUserId || String(rental.user._id) !== currentUserId) {
           this.router.navigate(['/rentals'])
 
           return

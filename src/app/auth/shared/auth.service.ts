@@ -4,6 +4,7 @@ import { Observable, map } from 'rxjs'
 
 import { loginUser } from './login.model'
 import { registrationUser } from './register.model'
+import { User } from './user.model'
 
 import { HttpClient } from '@angular/common/http'
 import { Injectable, inject, signal } from '@angular/core'
@@ -45,6 +46,38 @@ export class UserService {
   }
   private checkToken(): boolean {
     return moment().isBefore(this.getExpiration())
+  }
+
+  getProfileStats(): Observable<{
+    rentalsCount: number
+    bookingsCount: number
+    rentalBookingsCount: number
+  }> {
+    return this.http.get<{
+      rentalsCount: number
+      bookingsCount: number
+      rentalBookingsCount: number
+    }>('http://localhost:3001/api/v1/users/user-info/stats')
+  }
+
+  uploadAvatar(file: File): Observable<User> {
+    const formData = new FormData()
+
+    formData.append('image', file)
+
+    return this.http.patch<User>('http://localhost:3001/api/v1/users/avatar', formData)
+  }
+
+  updateProfile(data: { username: string; email: string }): Observable<User> {
+    return this.http.patch<User>('http://localhost:3001/api/v1/users/user-info', data)
+  }
+
+  changePassword(data: { currentPassword: string; newPassword: string; confirmPassword: string }): Observable<{ message: string }> {
+    return this.http.patch<{ message: string }>('http://localhost:3001/api/v1/users/user-info/password', data)
+  }
+
+  getUserById(userId: string): Observable<User> {
+    return this.http.get<User>(`http://localhost:3001/api/v1/users/${userId}`)
   }
 
   registerUser(user: registrationUser): Observable<registrationUser> {

@@ -1,0 +1,13 @@
+<div class="payment-container">
+  <h5>Payment details</h5>
+
+  <div #paymentElement></div>
+
+  @if (paymentError()) {
+  <div class="text-danger mt-2">{{ paymentError() }}</div>
+  }
+
+  <button type="button" class="btn btn-bwm w-100 mt-3" [disabled]="processing()" (click)="pay()">
+    @if (processing()) { Processing payment... } @else { Pay Now }
+  </button>
+</div>

@@ -14,8 +14,25 @@
       <p><span>Guests:</span> {{booking.guests}}</p>
 
       <p><span>Total Price:</span> {{booking.totalPrice}} $</p>
-
-      @if (!$last) {
+      @if (booking.paymentStatus === 'paid' || booking.paymentStatus === 'awaiting_approval') {
+      <p class="booking-price">
+        {{ booking.paymentStatus === 'paid' ? 'Your earnings:' : 'Potential earnings:' }} {{ booking.ownerAmount | currency:'USD' }}
+      </p>
+      } @if (booking.paymentStatus === 'awaiting_approval') {
+      <span class="badge bg-warning text-dark"> Awaiting Approval </span>
+      }@else if (booking.paymentStatus === 'paid') {
+      <span class="badge bg-success">Confirmed / Paid</span>
+      } @else if (booking.paymentStatus === 'refund_pending') {
+      <span class="badge bg-warning text-dark"> Refund Pending </span>
+      } @else if (booking.paymentStatus === 'declined') {
+      <span class="badge bg-danger">Declined / Refunded</span>
+      } @else if (booking.paymentStatus === 'pending') {
+      <span class="badge bg-secondary">Pending Payment</span>
+      } @else if (booking.paymentStatus === 'cancelled') {
+      <span class="badge bg-secondary">Cancelled</span>
+      } @else if (booking.paymentStatus === 'failed') {
+      <span class="badge bg-danger">Payment Failed</span>
+      } @if (!$last) {
       <hr />
       }
     </div>

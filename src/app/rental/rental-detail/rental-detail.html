@@ -4,10 +4,9 @@
       <div class="col-md-6">
         <img
           [src]="
-    rental.image.startsWith('http') || rental.image.startsWith('/images/')
-      ? rental.image
-      : 'http://localhost:3001/uploads/' + rental.image
-  "
+          rental.image.startsWith('http') || rental.image.startsWith('/images/')
+          ? rental.image
+          : 'http://localhost:3001/uploads/' + rental.image"
           alt=""
         />
       </div>
@@ -24,7 +23,12 @@
         <div class="rental">
           <h2 class="rental-type {{rental?.category}}">{{rental?.shared ? 'Shared' : 'Occupate'}} {{rental?.category}}</h2>
           <div class="rental-owner">
-            <img src="https://i.ibb.co/yFd7420R/pexels-agzn-5233032.jpg" alt="" />
+            <img
+              [src]="rental.user?.avatar
+              ? 'http://localhost:3001' + rental.user.avatar
+              : 'assets/images/avatar.png'"
+              [alt]="rental.user?.username || 'Rental owner'"
+            />
             <span>{{rental?.user?.username}}</span>
           </div>
           <h1 class="rental-title">{{rental?.title}}</h1>

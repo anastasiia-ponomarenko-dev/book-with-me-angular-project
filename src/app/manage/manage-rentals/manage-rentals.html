@@ -24,9 +24,7 @@
       <div class="card text-center">
         <div class="card-body">
           <h4 class="card-title">{{ rental.title }} - {{ rental.city | ucwords}}</h4>
-          @if (!rental.deletedAt) {
-          <a class="btn btn-ghost" [routerLink]="['/rentals', rental._id, 'edit']"> Edit Rental </a>
-          } @if (rental.deletedAt === null) {
+          @if (rental.deletedAt === null) {
           <a class="btn btn-ghost" [routerLink]="['/rentals', rental._id]"> Go to Rental </a>
           }@else {
           <p class="text-muted">This rental is no longer available.</p>
@@ -37,8 +35,9 @@
 
         <div class="card-footer text-muted">
           <p>Created at: {{ rental.createdAt | date:'dd.MM.yyyy'}}</p>
-
-          @if (rental.deletedAt) {
+          @if (!rental.deletedAt) {
+          <a class="btn btn-bwm" [routerLink]="['/rentals', rental._id, 'edit']"> Edit Rental </a>
+          } @if (rental.deletedAt) {
           <button
             type="button"
             class="btn btn-bwm"
