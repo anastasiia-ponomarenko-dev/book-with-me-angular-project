@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import { Stripe, StripeElements, loadStripe } from '@stripe/stripe-js'
 import { finalize, switchMap, take, takeWhile, timer } from 'rxjs'
 
@@ -61,7 +60,6 @@ export class Payment implements AfterViewInit {
         )
         .subscribe({
           next: ({ paymentStatus }) => {
-            console.log('Payment status from Backend:', paymentStatus)
             if (paymentStatus === 'awaiting_approval' || paymentStatus === 'paid') {
               this.paymentError.set('')
               this.paymentSuccess.emit()

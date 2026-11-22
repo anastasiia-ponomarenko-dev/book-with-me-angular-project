@@ -1,0 +1,61 @@
+<section class="rental-reviews mt-5">
+  <h3>Guest Reviews</h3>
+
+  @if (reviews().length === 0) {
+  <p class="text-muted">No reviews yet.</p>
+  } @else {
+  <div class="mb-4">
+    <span class="fs-4 fw-bold">
+      <i class="fa-solid fa-star text-warning"></i>
+      {{ averageRating() | number:'1.1-1' }}
+    </span>
+
+    <span class="text-muted ms-2"> ({{ reviews().length }} reviews) </span>
+  </div>
+
+  <div class="row">
+    @for (review of visibleRewiews(); track review._id) {
+    <div class="col-md-6 mb-3">
+      <div class="card h-100 p-3">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <img
+            [src]="review.user?.avatar
+                  ? 'http://localhost:3001' + review.user?.avatar
+                  : '/assets/images/avatar.png'"
+            [alt]="review.user?.username || 'Guest'"
+            width="48"
+            height="48"
+            class="rounded-circle"
+            style="object-fit: cover"
+          />
+
+          <div>
+            <h6 class="mb-1">{{ review.user?.username || 'Guest' }}</h6>
+
+            <small class="text-muted"> {{ review.createdAt | date:'dd.MM.yyyy' }} </small>
+          </div>
+        </div>
+
+        <div class="text-warning mb-2">
+          @for (star of [1, 2, 3, 4, 5]; track star) {
+          <i
+            [class]="star <= review.rating
+                    ? 'fa-solid fa-star'
+                    : 'fa-regular fa-star'"
+          ></i>
+          }
+        </div>
+
+        <p class="mb-0">{{ review.text }}</p>
+      </div>
+    </div>
+    }@if (reviews().length > 10) {
+    <div class="text-center mt-4">
+      <button type="button" class="btn btn-bwm" (click)="toggleReviews()">
+        {{ showAll() ? 'Show Less' : 'Show All Reviews (' + reviews().length + ')' }}
+      </button>
+    </div>
+    }
+  </div>
+  }
+</section>

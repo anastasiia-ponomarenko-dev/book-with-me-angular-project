@@ -1,25 +1,77 @@
 <section id="userBookings">
   <h1 class="page-title">My Bookings</h1>
 
+  <div class="d-flex gap-2 flex-wrap mb-4">
+    <button
+      type="button"
+      class="btn-ghost"
+      [class.btn-bwm]="bookingFilter() === 'active'"
+      [class.btn-outline-secondary]="bookingFilter() !== 'active'"
+      (click)="changeFilter('active')"
+    >
+      Active
+    </button>
+
+    <button
+      type="button"
+      class="btn-ghost"
+      [class.btn-bwm]="bookingFilter() === 'paid'"
+      [class.btn-outline-secondary]="bookingFilter() !== 'paid'"
+      (click)="changeFilter('paid')"
+    >
+      Confirmed
+    </button>
+
+    <button
+      type="button"
+      class="btn-ghost"
+      [class.btn-bwm]="bookingFilter() === 'cancelled'"
+      [class.btn-outline-secondary]="bookingFilter() !== 'cancelled'"
+      (click)="changeFilter('cancelled')"
+    >
+      Cancelled
+    </button>
+
+    <button
+      type="button"
+      class="btn-ghost"
+      [class.btn-bwm]="bookingFilter() === 'declined'"
+      [class.btn-outline-secondary]="bookingFilter() !== 'declined'"
+      (click)="changeFilter('declined')"
+    >
+      Declined
+    </button>
+
+    <button
+      type="button"
+      class="btn-ghost"
+      [class.btn-bwm]="bookingFilter() === 'all'"
+      [class.btn-outline-secondary]="bookingFilter() !== 'all'"
+      (click)="changeFilter('all')"
+    >
+      All
+    </button>
+  </div>
+
   @if (loading()) {
   <p>Loading bookings...</p>
   } @else if (error()) {
   <div class="alert alert-danger">{{ error() }}</div>
-  } @else if (bookings().length === 0) {
+  } @else if (filteredBookings().length === 0) {
   <div class="empty-bookings">
     <div class="empty-bookings-icon">
       <i class="bi bi-house-add"></i>
     </div>
-    <h3>No Bookings Yet</h3>
-    <p>You have no bookings created. Go to rentals section and book your place today.</p>
+    <h3>No Bookings Found</h3>
+    <p>There are no bookings matching the selected filter.</p>
 
     <a class="btn btn-bwm" routerLink="/rentals"> Available Rentals </a>
   </div>
   } @else {
   <div class="row">
-    @for (booking of bookings(); track booking._id) {
-    <div class="col-md-4">
-      <div class="card text-center">
+    @for (booking of paginatedBookings(); track booking._id) {
+    <div class="col-md-4 mb-4">
+      <div class="card text-center h-100">
         <div class="card-header">{{ booking.rental?.category || booking.rentalSnapshot?.category || 'Rental unavailable' }}</div>
 
         <div class="card-body">
@@ -57,6 +109,11 @@
           >
             Pay Now
           </button>
+          } @if (canReview(booking)) {
+          <button type="button" class="btn btn-bwm mt-3" (click)="openReview(booking._id, reviewModal)">
+            <i class="fa-solid fa-star me-2"></i>
+            Leave a Review
+          </button>
           } @if (booking.rental) {
           <a class="btn btn-bwm" [routerLink]="['/rentals', booking.rental._id]"> Go to Rental </a>
           } @else {
@@ -70,20 +127,91 @@
     </div>
     }
   </div>
-  }
+
+  @if (totalPages() > 1) {
+  <div class="d-flex justify-content-center align-items-center gap-3 mt-4">
+    <button type="button" class="btn btn-outline-secondary" [disabled]="currentPage() === 1" (click)="changePage(currentPage() - 1)">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <span> Page {{ currentPage() }} of {{ totalPages() }} </span>
+
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      [disabled]="currentPage() === totalPages()"
+      (click)="changePage(currentPage() + 1)"
+    >
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+  } }
 </section>
+
 <section id="ownerBookings" class="mt-5">
   <h1 class="page-title">Bookings on My Rentals</h1>
+
+  <div class="d-flex gap-2 flex-wrap mb-4">
+    <button
+      type="button"
+      class="btn-ghost"
+      [class.btn-bwm]="ownerBookingFilter() === 'awaiting_approval'"
+      [class.btn-outline-secondary]="ownerBookingFilter() !== 'awaiting_approval'"
+      (click)="changeOwnerFilter('awaiting_approval')"
+    >
+      Awaiting Approval
+    </button>
+
+    <button
+      type="button"
+      class="btn-ghost"
+      [class.btn-bwm]="ownerBookingFilter() === 'paid'"
+      [class.btn-outline-secondary]="ownerBookingFilter() !== 'paid'"
+      (click)="changeOwnerFilter('paid')"
+    >
+      Confirmed
+    </button>
+
+    <button
+      type="button"
+      class="btn-ghost"
+      [class.btn-bwm]="ownerBookingFilter() === 'refund_pending'"
+      [class.btn-outline-secondary]="ownerBookingFilter() !== 'refund_pending'"
+      (click)="changeOwnerFilter('refund_pending')"
+    >
+      Refund Pending
+    </button>
+
+    <button
+      type="button"
+      class="btn-ghost"
+      [class.btn-bwm]="ownerBookingFilter() === 'cancelled'"
+      [class.btn-outline-secondary]="ownerBookingFilter() !== 'cancelled'"
+      (click)="changeOwnerFilter('cancelled')"
+    >
+      Cancelled / Declined
+    </button>
+
+    <button
+      type="button"
+      class="btn-ghost"
+      [class.btn-bwm]="ownerBookingFilter() === 'all'"
+      [class.btn-outline-secondary]="ownerBookingFilter() !== 'all'"
+      (click)="changeOwnerFilter('all')"
+    >
+      All
+    </button>
+  </div>
 
   @if (ownerLoading()) {
   <p>Loading rental bookings...</p>
   } @else if (ownerError()) {
   <div class="alert alert-danger">{{ ownerError() }}</div>
-  } @else if (ownerBookings().length === 0) {
-  <p>No bookings on your rentals yet.</p>
+  } @else if (filteredOwnerBookings().length === 0) {
+  <p>No bookings matching the selected filter.</p>
   } @else {
   <div class="row">
-    @for (booking of ownerBookings(); track booking._id) {
+    @for (booking of paginatedOwnerBookings(); track booking._id) {
     <div class="col-md-4 mb-4">
       <div class="card text-center h-100">
         <div class="card-header">Created by: {{ typeof booking.user === 'object' ? booking.user.username : 'Unknown user' }}</div>
@@ -145,7 +273,30 @@
     </div>
     }
   </div>
-  }
+  @if (ownerTotalPages() > 1) {
+  <div class="d-flex justify-content-center align-items-center gap-3 mt-4">
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      [disabled]="ownerCurrentPage() === 1"
+      (click)="changeOwnerPage(ownerCurrentPage() - 1)"
+    >
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <span> Page {{ ownerCurrentPage() }} of {{ ownerTotalPages() }} </span>
+
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      [disabled]="ownerCurrentPage() === ownerTotalPages()"
+      (click)="changeOwnerPage(ownerCurrentPage() + 1)"
+    >
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+  <br />
+  } }
 </section>
 <ng-template #paymentModal let-modal>
   <div class="modal-header">
@@ -157,6 +308,19 @@
     @if (paymentClientSecret() && paymentBookingId()) {
     <app-payment [clientSecret]="paymentClientSecret()!" [bookingId]="paymentBookingId()!" (paymentSuccess)="onPaymentSuccess(modal)">
     </app-payment>
+    }
+  </div>
+</ng-template>
+<ng-template #reviewModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">Leave a Review</h4>
+
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+
+  <div class="modal-body">
+    @if (reviewBookingId()) {
+    <app-booking-review [bookingId]="reviewBookingId()!" (reviewCreated)="onReviewCreated(modal)" />
     }
   </div>
 </ng-template>

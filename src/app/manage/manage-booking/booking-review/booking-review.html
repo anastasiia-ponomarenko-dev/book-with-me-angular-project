@@ -1,0 +1,31 @@
+<form [formGroup]="reviewForm" (ngSubmit)="submitReview()">
+  <div class="mb-3">
+    <label for="reviewRating" class="form-label">Rating</label>
+
+    <select id="reviewRating" class="form-select" formControlName="rating">
+      <option [ngValue]="5">★★★★★ (5)</option>
+      <option [ngValue]="4">★★★★☆ (4)</option>
+      <option [ngValue]="3">★★★☆☆ (3)</option>
+      <option [ngValue]="2">★★☆☆☆ (2)</option>
+      <option [ngValue]="1">★☆☆☆☆ (1)</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label for="reviewText" class="form-label">Your Review</label>
+
+    <textarea id="reviewText" class="form-control" formControlName="text" rows="4" placeholder="Tell others about your stay..."></textarea>
+
+    @if (reviewForm.controls.text.touched && reviewForm.controls.text.invalid) {
+    <div class="text-danger mt-1">Review text is required.</div>
+    }
+  </div>
+
+  @if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  <button type="submit" class="btn btn-bwm" [disabled]="reviewForm.invalid || submitting()">
+    {{ submitting() ? 'Submitting...' : 'Submit Review' }}
+  </button>
+</form>
