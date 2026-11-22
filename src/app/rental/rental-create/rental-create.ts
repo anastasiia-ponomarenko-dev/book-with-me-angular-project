@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import { CATEGORIES, RENTAL_AMENITIES, RentalAmenity } from '../shared/rental.model'
 import { RentalService } from '../shared/rental.service'
 
@@ -120,19 +119,12 @@ export class RentalCreate {
       formData.append('image', this.selectedImage)
     }
 
-    formData.forEach((value, key): void => {
-      console.log('FORM DATA:', key, value)
-    })
-
     this.rentalService.createRental(formData).subscribe({
       next: (rental) => {
         this.rentalCreateError = ''
         this.router.navigate(['/rentals', rental._id])
       },
       error: (error: HttpErrorResponse): void => {
-        console.error('CREATE RENTAL ERROR:', error)
-        console.error('BACKEND RESPONSE:', error.error)
-
         this.rentalCreateError = error.error?.errors?.[0]?.detail ?? error.error?.error ?? 'Failed to create rental.'
       },
     })

@@ -25,6 +25,10 @@ export class BookingService {
     return this.http.patch<Booking>(`http://localhost:3001/api/v1/bookings/${bookingId}/decline`, {})
   }
 
+  createReview(bookingId: string, review: { rating: number; text: string }): Observable<{ created: boolean }> {
+    return this.http.post<{ created: boolean }>(`http://localhost:3001/api/v1/reviews?bookingId=${bookingId}`, review)
+  }
+
   getBookingPaymentStatus(bookingId: string): Observable<{ _id: string; paymentStatus: Booking['paymentStatus'] }> {
     return this.http.get<{
       _id: string

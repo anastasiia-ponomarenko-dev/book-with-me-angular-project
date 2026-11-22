@@ -1,5 +1,7 @@
 import { Booking } from '../../booking/shared/booking.model'
 
+import { Review } from './review.model'
+
 export const CATEGORIES = ['house', 'apartment', 'condo']
 
 export interface IRental {
@@ -25,6 +27,7 @@ export interface IRental {
   }
   bookings: Booking[]
   deletedAt?: string | null
+  reviews?: Review[]
 }
 
 export enum RentalAmenity {

@@ -75,3 +75,51 @@
   }
 }
 
+@media(max-width: 750px) {
+  .navbar{
+    .bwm-search{
+      height: 40px;
+      width: 200px;
+      font-size: 12px;
+    }
+    .btn-bwm-search{
+      padding: 10px;
+      font-size: 12px;
+      
+    }
+    .navbar-brand{
+      font-size: 20px;
+      img{
+        height: 15px;
+      }
+    }
+    .city-suggestions{
+      width: 200px;
+    }
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar{
+    .bwm-search{
+      height: 35px;
+      width: 200px;
+      font-size: 10px;
+    }
+    .btn-bwm-search{
+      padding: 0 5px;
+      font-size: 10px;
+    }
+    .navbar-brand{
+      font-size: 15px;
+      img{
+        height: 10px;
+      }
+    }
+   .city-suggestions{
+    width: 200px;
+   }
+  
+  }
+}
+

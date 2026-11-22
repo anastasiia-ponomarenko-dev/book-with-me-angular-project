@@ -21,6 +21,7 @@ export interface Booking {
   paymentStatus: 'pending' | 'awaiting_approval' | 'paid' | 'failed' | 'cancelled' | 'refund_pending' | 'declined'
   ownerAmount: number
   platformFee: number
+  review?: string | null
 }
 
 export interface CreateBooking {
